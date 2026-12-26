@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "مخطط الدراسة",
+    "slug": "irt-planner",
+    "version": "1.0.0",
+    "scheme": "irtplanner",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["android"],
+    "android": {
+      "package": "com.salem.irtplanner",
+      "adaptiveIcon": { "backgroundColor": "#1b2d5c", "foregroundImage": "./assets/adaptive.png", "monochromeImage": "./assets/monochrome.png" },
+      "predictiveBackGestureEnabled": false,
+      "permissions": ["USE_EXACT_ALARM", "POST_NOTIFICATIONS", "VIBRATE"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-font",
+      ["expo-splash-screen", { "image": "./assets/adaptive.png", "backgroundColor": "#1b2d5c", "resizeMode": "contain" }],
+      ["expo-notifications", { "icon": "./assets/notification.png", "color": "#1b2d5c" }],
+      ["expo-build-properties", { "android": { "buildArchs": ["arm64-v8a", "armeabi-v7a"] } }]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}

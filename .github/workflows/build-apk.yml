@@ -1,0 +1,33 @@
+name: Build APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci --legacy-peer-deps
+      - run: npm test
+      - run: npx expo prebuild --platform android --no-install
+        env:
+          EXPO_OFFLINE: '1'
+      - run: ./gradlew assembleRelease --no-daemon
+        working-directory: android
+      - name: Publish APK as a release (direct download on the phone)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk irt-planner.apk
+          gh release create "build-${{ github.run_number }}" irt-planner.apk \
+            --title "APK build ${{ github.run_number }}" \
+            --notes "Android build. Commit ${{ github.sha }}" --prerelease
