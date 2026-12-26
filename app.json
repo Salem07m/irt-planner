@@ -20,7 +20,7 @@
       "expo-font",
       ["expo-splash-screen", { "image": "./assets/adaptive.png", "backgroundColor": "#1b2d5c", "resizeMode": "contain" }],
       ["expo-notifications", { "icon": "./assets/notification.png", "color": "#1b2d5c" }],
-      ["expo-build-properties", { "android": { "buildArchs": ["arm64-v8a", "armeabi-v7a"] } }]
+      ["expo-build-properties", { "android": { "buildArchs": ["arm64-v8a"] } }]
     ],
     "experiments": { "typedRoutes": true }
   }
